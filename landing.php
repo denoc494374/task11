@@ -153,7 +153,7 @@ if (isset($_GET['edit_order']))    $activeTab = 'orders';
                     <tr>
                         <td><?= $order['order_id'] ?></td>
                         <td><?= $order['customer_name'] ?></td>
-                        <td><?= $order['dish_name'] ?></td>
+                        <td><?= $order['dish_name'] . '(' . $order['quantity'] . ')' ?></td>
                         <td><?= $order['order_date'] ?></td>
                         <td>₱<?= number_format($order['total_price'], 2) ?></td>
                         <td>
