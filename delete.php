@@ -4,6 +4,10 @@ require 'config.php';
 // DELETE CUSTOMER
 if (isset($_GET['delete_customer'])) {
     $customer_id = $_GET['delete_customer'];
+    //delete all orders related to this customer
+    $stmt = $pdo->prepare("DELETE FROM orders WHERE customer_id = ?");
+    $stmt->execute([$customer_id]);
+    //delete the customer
     $stmt = $pdo->prepare("DELETE FROM customers WHERE customer_id = ?");
     $stmt->execute([$customer_id]);
     header("Location: landing.php?tab=customers");
@@ -13,6 +17,10 @@ if (isset($_GET['delete_customer'])) {
 // DELETE MENU ITEM
 if (isset($_GET['delete_menuitem'])) {
     $item_id = $_GET['delete_menuitem'];
+    //delete all orders related to this menu item
+    $stmt = $pdo->prepare("DELETE FROM orders WHERE item_id = ?");
+    $stmt->execute([$item_id]);
+    //delete the menu item
     $stmt = $pdo->prepare("DELETE FROM menuitems WHERE item_id = ?");
     $stmt->execute([$item_id]);
     header("Location: landing.php?tab=menuitems");
